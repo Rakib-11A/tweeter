@@ -1,0 +1,28 @@
+<%= turbo_frame_tag dom_id(tweet) do %>
+
+  <div class="border-l rounded p-4 my-2 shadow-xl">
+    <div><%= tweet.body  %></div>
+
+    <div class="mt-2 space-x-2">
+      <%= button_to "Likes (#{tweet.likes_count})",
+                    tweet_likes_path(tweet),
+                    method: :post,
+                    class: "text-blue-600" %>
+      <%= button_to "Retweets(#{tweet.retweets_count})",
+                    tweet_retweets_path(tweet),
+                    method: :post,
+                    class: "text-blue-600"
+      %>
+      <%= link_to "Edit", edit_tweet_path(tweet) %>
+    </div>
+  </div>
+
+  <%#= button_to "Destroy this tweet", tweet_path(tweet),
+                method: :delete,
+                data: { turbo_stream: true, turbo_confirm: "Are you sure?" },
+                class: "text-red-600" %>
+
+
+<% end %>
+
+

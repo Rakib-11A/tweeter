@@ -1,0 +1,7 @@
+<%= turbo_stream.replace "new_tweet" do %>
+  <%= render partial: "tweets/form", locals: { tweet: Tweet.new } %>
+<% end %>
+
+<%= turbo_stream.prepend "tweets" do %>
+  <%= render @tweet %>
+<% end %>

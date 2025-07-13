@@ -1,0 +1,13 @@
+<p style="color: green"><%= notice %></p>
+
+<%= turbo_frame_tag dom_id(@tweet) do %>
+  <%= render @tweet %>
+<% end %>
+
+
+<div>
+  <%= link_to "Edit this tweet", edit_tweet_path(@tweet), data: { turbo_frame: dom_id(@tweet)} %> |
+  <%= link_to "Back to tweets", tweets_path %>
+
+  <%= button_to "Destroy this tweet", @tweet, method: :delete, data: { turbo_stream: true, turbo_confirm: "Are you sure?"}, class: "text-red-600" %>
+</div>
